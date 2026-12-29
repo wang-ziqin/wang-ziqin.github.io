@@ -1,0 +1,41 @@
+{%- assign count = 0 -%}
+{%- assign prefix = '' -%}
+{%- if page.layout == 'archive' -%}{%- assign prefix = '../' -%}{%- endif -%}
+<ol class="entries">
+  {% for post in site.posts %}
+    {% if post.lang != page.lang and post.translation_key %}
+      {% assign matching = site.posts | where: 'translation_key', post.translation_key | where: 'lang', page.lang | first %}
+      {% if matching %}{% continue %}{% endif %}
+    {% endif %}
+    {% if page.layout == 'archive' %}
+      {% assign year = post.date | date: '%Y' %}
+      {% if year != previous_year %}
+        <li class="year"><h2>{{ year }}</h2></li>
+        {% assign previous_year = year %}
+      {% endif %}
+    {% endif %}
+    <li>
+      <a href="{{ prefix }}{{ post.url | remove_first: '/' | escape }}" class="entry{% if post.image and page.layout == 'home' %} illustrated{% endif %}">
+        {% if post.image and page.layout == 'home' %}
+        <span class="teaser">
+          <img src="{{ post.image }}" alt="" width="180" height="116">
+          {% if post.topic %}<span class="badge" lang="{{ post.lang }}">{{ post.topic | escape }}</span>{% endif %}
+        </span>
+        {% endif %}
+        <span class="copy">
+          <span class="entry-title" lang="{{ post.lang }}">{{ post.title | escape }}</span>
+          <span class="meta">
+            {% include date.html entry=post %}
+            {% if post.topic and page.layout == 'home' %}<span class="inline-topic" lang="{{ post.lang }}"> · {{ post.topic | escape }}</span>{% endif %}
+            {% if post.lang != page.lang %} · {% if post.lang == 'en' %}EN{% else %}中文{% endif %}{% endif %}
+          </span>
+          {% if page.layout == 'home' %}
+            <span class="summary" lang="{{ post.lang }}">{{ post.description | default: post.excerpt | strip_html | strip_newlines | strip | truncate: 145 | escape }}</span>
+          {% endif %}
+        </span>
+      </a>
+    </li>
+    {% assign count = count | plus: 1 %}
+    {% if include.limit and count >= include.limit %}{% break %}{% endif %}
+  {% endfor %}
+</ol>

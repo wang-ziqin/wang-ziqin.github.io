@@ -1,0 +1,29 @@
+---
+layout: default
+---
+{{ content }}
+<section aria-labelledby="blog">
+  <div class="blog-heading">
+    <h2 id="blog">{% if page.lang == 'zh-CN' %}博客与论文{% else %}Blog &amp; Publications{% endif %}</h2>
+    {% if site.posts.size > 0 %}
+      {% if page.lang == 'zh-CN' %}
+        <a href="blog/zh.html">全部文章 →</a>
+      {% else %}
+        <a href="blog/index.html">All posts →</a>
+      {% endif %}
+    {% endif %}
+  </div>
+  {% if site.posts.size > 0 %}{% include entries.html limit=3 %}{% endif %}
+  {% if site.data.publications.size > 0 %}
+    <ul class="entries">
+      {% for paper in site.data.publications %}
+        <li class="entry">
+          {% if paper.url %}<a class="entry-title" href="{{ paper.url | escape }}">{{ paper.title | escape }}</a>
+          {% else %}<span class="entry-title">{{ paper.title | escape }}</span>{% endif %}
+          {% if paper.authors %}<span class="summary">{{ paper.authors | escape }}</span>{% endif %}
+          {% if paper.venue %}<span class="meta">{{ paper.venue | escape }}</span>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>

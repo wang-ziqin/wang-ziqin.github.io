@@ -1,0 +1,60 @@
+{%- assign root = '' -%}
+{%- if page.url contains '/blog/' -%}{%- assign root = '../' -%}{%- endif -%}
+{%- if page.lang == 'zh-CN' -%}
+  {%- assign home = 'zh.html' -%}
+  {%- assign archive = 'blog/zh.html' -%}
+  {%- assign affiliation = site.affiliation_zh -%}
+  {%- assign other_lang = 'en' -%}
+  {%- assign language_label = 'EN' -%}
+{%- else -%}
+  {%- assign home = 'index.html' -%}
+  {%- assign archive = 'blog/index.html' -%}
+  {%- assign affiliation = site.affiliation -%}
+  {%- assign other_lang = 'zh-CN' -%}
+  {%- assign language_label = '中文' -%}
+{%- endif -%}
+{%- assign alternative = page.alternative -%}
+{%- if page.translation_key -%}
+  {%- assign other_post = site.posts | where: 'translation_key', page.translation_key | where: 'lang', other_lang | first -%}
+  {%- if other_post -%}{%- assign alternative = other_post.url | remove_first: '/' -%}{%- endif -%}
+{%- endif -%}
+<!doctype html>
+<html lang="{{ page.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{% if page.layout == 'home' %}{{ site.title | escape }} | {{ affiliation | escape }}{% else %}{{ page.title | escape }} | {{ site.title | escape }}{% endif %}</title>
+    <meta name="description" content="{{ page.description | default: page.excerpt | strip_html | strip_newlines | strip | truncate: 165 | escape }}">
+    <link rel="icon" type="image/svg+xml" href="{{ root }}assets/images/favicon.svg">
+    <link rel="stylesheet" href="{{ root }}assets/css/site.css">
+  </head>
+  <body class="{{ page.layout }}">
+    <div class="wrapper">
+      <header class="profile">
+        <a class="identity" href="{{ root }}{{ home }}">
+          <img class="avatar" src="{{ root }}{{ site.avatar }}" alt="" width="92" height="92">
+          {% if page.layout == 'home' %}<h1>{{ site.title | escape }}</h1>
+          {% else %}<span class="name">{{ site.title | escape }}</span>{% endif %}
+        </a>
+        <p class="affiliation">{{ affiliation | escape }}</p>
+        <nav class="social-icons" aria-label="{% if page.lang == 'zh-CN' %}个人链接{% else %}Profile links{% endif %}">
+          <a href="{{ site.github_url }}" aria-label="GitHub" title="GitHub">{% include github.svg %}</a>
+          {% if site.x_url %}
+          <a href="{{ site.x_url | escape }}" aria-label="X @{{ site.x_url | split: '/' | last | escape }}" title="X @{{ site.x_url | split: '/' | last | escape }}" rel="me">{% include x.svg %}</a>
+          {% endif %}
+          {% if site.posts.size > 0 %}
+          <a href="{{ root }}{{ archive }}" aria-label="{% if page.lang == 'zh-CN' %}全部文章{% else %}Blog archive{% endif %}" title="Blog">{% include book.svg %}</a>
+          {% endif %}
+          {% if alternative %}
+          <a class="language" href="{{ root }}{{ alternative }}" lang="{{ other_lang }}" hreflang="{{ other_lang }}" aria-label="{% if other_lang == 'en' %}English{% else %}切换到中文{% endif %}">{{ language_label }}</a>
+          {% endif %}
+        </nav>
+      </header>
+      <main>
+        {{ content }}
+        <footer>Powered by <a href="https://jekyllrb.com/">Jekyll</a> &amp; <a href="https://github.com/yaoyao-liu/minimal-light">Minimal Light</a>.</footer>
+      </main>
+    </div>
+  </body>
+</html>

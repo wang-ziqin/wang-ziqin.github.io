@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article>
+  {% include return.html %}
+  <h1>{{ page.title | escape }}</h1>
+  <div class="meta">{% include date.html entry=page %}{% if page.topic %} · {{ page.topic | escape }}{% endif %}</div>
+  {% if page.image %}
+  <figure>
+    <img src="../{{ page.image }}" alt="{{ page.image_alt | default: '' | escape }}">
+    {% if page.caption %}<figcaption>{{ page.caption | escape }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+  {{ content }}
+  <nav class="end-links" aria-label="Blog">
+    {% if page.lang == 'zh-CN' %}
+      <a href="zh.html">← 全部文章</a><a href="../zh.html">回到首页 ↑</a>
+    {% else %}
+      <a href="index.html">← All posts</a><a href="../index.html">Home ↑</a>
+    {% endif %}
+  </nav>
+</article>

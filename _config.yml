@@ -1,0 +1,25 @@
+title: Ziqin Wang
+affiliation: Beijing University of Posts and Telecommunications
+affiliation_zh: 北京邮电大学
+url: https://wang-ziqin.github.io
+github_url: https://github.com/wang-ziqin
+x_url: https://x.com/theunscalable
+avatar: assets/images/profile.jpg
+
+timezone: Asia/Shanghai
+markdown: kramdown
+permalink: /blog/:title.html
+future: false
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      lang: en
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - _preview

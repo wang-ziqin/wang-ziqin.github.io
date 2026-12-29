@@ -1,0 +1,215 @@
+/* Adapted from yaoyao-liu/minimal-light (CC0). See minimal-light-license.txt. */
+@font-face {
+  font-family: "Crimson Pro";
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../fonts/crimson-pro-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Crimson Pro";
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/crimson-pro-latin-wght-italic.woff2") format("woff2");
+}
+:root {
+  color-scheme: light dark;
+  --page: #fff;
+  --text: #505050;
+  --strong: #222;
+  --navy: #043361;
+  --link: #0078ae;
+  --hover: #03517d;
+  --muted: #697480;
+  --rule: #e1e6eb;
+  --code: #f4f6f9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #20212b;
+    --text: #dadbdf;
+    --strong: #f1f2f4;
+    --navy: #82cff4;
+    --link: #6dc4ed;
+    --hover: #c1ebff;
+    --muted: #a9b5bf;
+    --rule: #424554;
+    --code: #2e303f;
+  }
+  .teaser img, figure img { filter: brightness(.87); }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 16px/1.5 "Crimson Pro", Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  color: var(--text);
+  background: var(--page);
+  overflow-wrap: anywhere;
+}
+html:lang(zh) body { line-height: 1.78; }
+html:lang(zh) strong, html:lang(zh) h2, html:lang(zh) .entry-title { font-weight: 600; }
+h1, h2, h3, .name {
+  color: var(--navy);
+  font-weight: 500;
+  line-height: 1.12;
+  text-wrap: pretty;
+}
+h1, .name { font-size: 28px; margin: 0 0 14px; }
+h2 { font-size: 157%; margin: 2px 0 15px; }
+h3 { font-size: 120%; margin: 0 0 12px; }
+p, ul, ol, pre, table { margin: 0 0 20px; }
+ul { padding-inline-start: 36px; }
+strong { color: var(--strong); font-weight: 600; }
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--hover); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 2px; }
+img { display: block; max-width: 100%; }
+.wrapper {
+  width: min(960px, 100% - 40px);
+  margin: 0 auto;
+  padding: 4em 0 36px;
+  display: grid;
+  grid-template-columns: 232px minmax(0, 650px);
+  justify-content: space-between;
+  gap: 32px;
+  align-items: start;
+}
+.profile {
+  position: sticky;
+  top: 4em;
+  text-align: center;
+  padding-top: 16px;
+}
+.identity, .name { display: block; }
+.avatar {
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto 21px;
+}
+.affiliation { margin: 0 auto 12px; max-width: 220px; font-size: 17px; line-height: 1.35; text-wrap: balance; }
+.social-icons { display: flex; justify-content: center; align-items: center; gap: 5px; }
+.social-icons a {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  min-width: 44px;
+  color: var(--navy);
+}
+.social-icons svg { width: 19px; height: 19px; fill: currentColor; }
+.social-icons .language { font: 600 14px/1.1 "Crimson Pro", "Songti SC", serif; }
+.social-icons a:hover { color: var(--link); }
+.social-icons .language:hover { text-decoration: underline; }
+main { min-width: 0; }
+.home main > p { text-wrap: pretty; }
+.blog-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+.home main > ul > li + li { margin-top: 5px; }
+.blog-heading a { font-size: 15px; }
+.blog-heading h2 { scroll-margin-top: 1em; }
+.entries { list-style: none; padding: 0; margin: 0; }
+.entry {
+  display: block;
+  color: var(--text);
+  padding: 12px 0;
+}
+.home .entries li:first-child .entry { padding-top: 3px; }
+.illustrated {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  column-gap: 28px;
+  align-items: center;
+  padding: 13px 0 13px 14px;
+}
+.teaser {
+  position: relative;
+  display: block;
+  border-radius: 7px;
+  box-shadow: 0 2px 5px #142a4833, 0 0 1px #142a4840;
+}
+.teaser img { width: 100%; height: auto; aspect-ratio: 45 / 29; object-fit: cover; border-radius: inherit; }
+.badge {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  background: #053769;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 10px;
+  line-height: 1.1;
+  border-radius: 2px;
+}
+.copy, .summary, .entry-title, .meta { display: block; }
+.entry-title { color: var(--link); font-size: 18px; font-weight: 600; line-height: 1.28; }
+.entry-title:lang(zh) { font-size: 17px; line-height: 1.48; }
+.entry:hover { color: var(--text); }
+.entry:hover .entry-title, .entry:focus-visible .entry-title { color: var(--hover); text-decoration: underline; }
+footer a:hover, article a:hover, .blog-heading a:hover, .return:hover { text-decoration: underline; }
+.meta { margin: 4px 0 6px; color: var(--muted); font-size: 14px; line-height: 1.35; }
+.illustrated .inline-topic { display: none; }
+.summary { line-height: 1.4; text-wrap: pretty; }
+.summary:lang(zh) { font-size: 15px; line-height: 1.62; }
+footer { margin-top: 30px; color: var(--muted); font-size: 13px; }
+
+/* Archive and articles */
+.return { display: inline-block; margin-bottom: 22px; font-size: 16px; }
+.archive .year h2 { margin: 32px 0 8px; font-size: 21px; }
+.archive .copy { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.archive .meta { margin: 0; flex-shrink: 0; }
+.archive .entry { border-bottom: 1px solid var(--rule); }
+article { font-size: 18px; line-height: 1.6; }
+article:lang(zh) { font-size: 17px; line-height: 1.88; }
+article h1 { font-size: 34px; margin: 0 0 10px; line-height: 1.22; }
+article h2 { font-size: 24px; margin: 30px 0 13px; line-height: 1.35; }
+article .meta { font-size: 15px; margin-bottom: 24px; }
+figure { margin: 22px auto 25px; text-align: center; }
+figure img { width: min(100%, 350px); margin: auto; border-radius: 8px; }
+figcaption { color: var(--muted); font-size: 15px; margin-top: 8px; line-height: 1.35; }
+article li + li { margin-top: 6px; }
+article :is(ul, ol) { padding-inline-start: 1.45em; }
+article img { height: auto; }
+code { font: .8em/1.5 ui-monospace, Menlo, monospace; color: var(--strong); background: var(--code); border-radius: 3px; padding: 2px 4px; }
+pre { background: var(--code); padding: .75em; overflow-x: auto; }
+pre code { padding: 0; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+td, th { padding: .35em .45em; border-bottom: 1px solid var(--rule); text-align: start; }
+.end-links { display: flex; justify-content: space-between; padding-top: 18px; margin-top: 32px; border-top: 1px solid var(--rule); font-size: 16px; }
+@media (max-width: 960px) {
+  .wrapper { max-width: 650px; display: block; padding-top: 30px; }
+  .profile { padding: 0 0 15px; position: static; }
+  .avatar { margin-bottom: 14px; }
+  .affiliation { max-width: 250px; margin-bottom: 6px; }
+  .identity :is(h1,.name) { margin-bottom: 9px; }
+  main { border-top: 1px solid var(--rule); padding-top: 22px; }
+  .post .avatar, .archive .avatar { width: 45px; height: 45px; margin: 0; }
+  body:not(.home) .identity { display: flex; align-items: center; gap: 12px; }
+  body:not(.home) .name { margin: 0; font-size: 21px; }
+  body:not(.home) .affiliation { display: none; }
+  body:not(.home) .profile { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+  body:not(.home) .social-icons { gap: 0; }
+}
+@media (max-width: 600px) {
+  .wrapper { width: calc(100% - 36px); }
+  ul { padding-inline-start: 22px; }
+  .illustrated { grid-template-columns: 31% minmax(0, 1fr); gap: 0 16px; padding: 12px 0; }
+  .badge { display: none; }
+  .illustrated .inline-topic { display: inline; }
+  .illustrated .copy { display: contents; }
+  .illustrated .teaser { grid-area: 1 / 1 / 3 / 2; }
+  .illustrated .entry-title { grid-area: 1 / 2; align-self: end; }
+  .illustrated .meta { grid-area: 2 / 2; align-self: start; margin-bottom: 0; }
+  .illustrated .summary { grid-column: 1 / -1; margin-top: 9px; }
+  .archive .copy { display: block; }
+  .archive .meta { margin-top: 4px; }
+  article h1 { font-size: 29px; }
+}
+@media (max-width: 375px) {
+  body:not(.home) .avatar { display: none; }
+  .illustrated { column-gap: 12px; }
+}
+@media print {
+  .profile { position: static; }
+  .social-icons, .blog-heading a, .return, .end-links, footer { display: none; }
+  .entry { break-inside: avoid; }
+}
