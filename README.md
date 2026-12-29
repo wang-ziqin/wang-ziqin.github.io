@@ -49,4 +49,4 @@ python3 -m http.server 8764 --bind 127.0.0.1 --directory _site
 - 布局和基础样式改编自 Yaoyao Liu 的 Minimal Light，CC0 许可见 `assets/css/minimal-light-license.txt`。
 - [Crimson Pro](https://fontsource.org/fonts/crimson-pro) 以 WOFF2 格式存放在本站，许可见 `assets/fonts/OFL.txt`。
 - [Octicons](https://github.com/primer/octicons) 的 GitHub 和书本图标使用 MIT 许可，见 `assets/images/octicons-license.txt`。
-- 姓名、学校和头像取自 [公开 GitHub 资料](https://github.com/wang-ziqin)。
+- 姓名和学校取自 [公开 GitHub 资料](https://github.com/wang-ziqin)。网站头像单独存放在 `assets/images/profile.jpg`。
