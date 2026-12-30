@@ -7,7 +7,7 @@ description: Ziqin Wang is a master’s student at Beijing University of Posts a
 
 ## About Me
 
-Hi, I’m Ziqin Wang, a master’s student at Beijing University of Posts and Telecommunications. My research focuses on **Physical AI** and **post-training**. Outside of research, I enjoy investing, reading, and playing Counter-Strike.
+Hi, I’m Ziqin Wang, a master’s student at Beijing University of Posts and Telecommunications. My research focuses on **Physical AI** and **post-training**.
 
 ## Research Interests
 
